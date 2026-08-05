@@ -1,0 +1,489 @@
+/* Sidenotes — Obsidian-native styling */
+
+/* ──────────────── Margin Container ──────────────── */
+
+.sidenotes-margin-container {
+  position: absolute;
+  top: 0;
+  width: 220px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* left is set dynamically via JS based on content edge */
+.sidenotes-margin-container.is-left {
+  left: 16px;
+}
+
+/* ──────────────── Annotation Card ──────────────── */
+
+.sidenotes-card {
+  position: absolute;
+  width: 200px;
+  padding: var(--size-4-2) var(--size-4-3);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  font-size: var(--font-smallest);
+  color: color-mix(in srgb, var(--text-muted) 60%, var(--text-normal));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  pointer-events: all;
+  transition: opacity 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, color 150ms ease;
+}
+
+/* Smooth card repositioning when hovering over anchor text */
+.sidenotes-margin-container.is-aligning .sidenotes-card {
+  transition: top 250ms ease, opacity 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, color 150ms ease;
+}
+
+.sidenotes-card:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--interactive-accent-hover);
+  color: var(--text-normal);
+}
+
+/* Suppress hover effects while editor is focused (prevents flicker during typing) */
+.sidenotes-margin-container.is-editor-focused .sidenotes-card:hover {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: color-mix(in srgb, var(--text-muted) 60%, var(--text-normal));
+}
+
+/* Focus state: dim non-active cards when any annotation is focused */
+.sidenotes-margin-container.has-focus .sidenotes-card {
+  opacity: 0.3;
+}
+
+.sidenotes-margin-container.has-focus .sidenotes-card.is-active {
+  opacity: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 1px var(--interactive-accent-hover);
+  color: var(--text-normal);
+}
+
+/* Pulse animation when clicking text to navigate to card */
+.sidenotes-card.is-pulse {
+  animation: sidenotes-pulse 600ms ease;
+}
+
+@keyframes sidenotes-pulse {
+  0% { transform: scale(1); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+  30% { transform: scale(1.03); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 2px var(--interactive-accent); }
+  100% { transform: scale(1); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+}
+
+.sidenotes-card.is-resolved {
+  opacity: 0.6;
+}
+
+.sidenotes-card.is-resolved:hover {
+  opacity: 1;
+}
+
+/* Override resolved opacity when in focus mode */
+.sidenotes-margin-container.has-focus .sidenotes-card.is-resolved {
+  opacity: 0.3;
+}
+
+.sidenotes-margin-container.has-focus .sidenotes-card.is-resolved.is-active {
+  opacity: 1;
+}
+
+/* ──────────────── Thread ──────────────── */
+
+.sidenotes-thread {
+  margin-bottom: var(--size-2-1);
+}
+
+.sidenotes-entry {
+  position: relative;
+  padding: var(--size-2-1) 0;
+  line-height: var(--line-height-tight);
+}
+
+
+.sidenotes-btn-delete {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-faint);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.sidenotes-entry:hover .sidenotes-btn-delete {
+  opacity: 1;
+}
+
+.sidenotes-entry:has(.sidenotes-inline-edit) .sidenotes-btn-delete {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidenotes-btn-delete:hover {
+  color: var(--text-error, #e55);
+}
+
+.sidenotes-entry + .sidenotes-entry {
+  border-top: 1px solid color-mix(in srgb, var(--background-modifier-border) 60%, var(--text-faint));
+}
+
+.sidenotes-entry.is-reply {
+  padding-left: var(--size-4-2);
+  border-left: 2px solid var(--text-faint);
+}
+
+.sidenotes-entry-text {
+  word-wrap: break-word;
+  cursor: text;
+}
+
+.sidenotes-entry-text code {
+  font-size: 0.9em;
+  padding: 1px 3px;
+  border-radius: 2px;
+  background: var(--background-modifier-hover);
+}
+
+/* Collapsed state: hide body */
+.sidenotes-card.is-collapsed .sidenotes-body {
+  display: none;
+}
+
+.sidenotes-entry-time {
+  font-size: var(--font-smallest);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sidenotes-more {
+  font-size: var(--font-smallest);
+  color: var(--text-faint);
+  font-style: italic;
+  padding-top: var(--size-2-1);
+}
+
+/* ──────────────── Collapse Chevron ──────────────── */
+
+.sidenotes-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: none;
+  border-radius: var(--radius-s);
+  background: none;
+  box-shadow: none;
+  color: var(--text-normal);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 100ms ease, background 100ms ease, color 100ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  min-width: unset;
+  min-height: unset;
+}
+
+.sidenotes-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.5;
+}
+
+.sidenotes-btn:hover {
+  opacity: 1;
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.sidenotes-btn:active {
+  opacity: 1;
+  background: var(--background-modifier-hover);
+}
+
+/* Reply button — pinned to bottom-right of card */
+.sidenotes-btn-reply {
+  position: absolute;
+  bottom: var(--size-2-1);
+  right: var(--size-2-1);
+}
+
+.sidenotes-btn-reply svg {
+  width: 12px;
+  height: 12px;
+}
+
+.sidenotes-card:has(.sidenotes-reply-row) .sidenotes-btn-reply,
+.sidenotes-card:has(.sidenotes-reply-row) .sidenotes-btn-collapse {
+  display: none;
+}
+
+/* Collapse chevron button — pinned to bottom-right, left of reply button */
+.sidenotes-btn-collapse {
+  position: absolute;
+  bottom: var(--size-2-1);
+  right: calc(var(--size-2-1) + 22px);
+}
+
+.sidenotes-btn-collapse svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ──────────────── Placeholder ──────────────── */
+
+.sidenotes-placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* ──────────────── Reply Row ──────────────── */
+
+.sidenotes-reply-row {
+  margin-top: var(--size-2-1);
+  padding-top: var(--size-2-1);
+}
+
+textarea.sidenotes-reply-field {
+  display: block;
+  width: 100%;
+  padding: 0 var(--size-2-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  resize: none;
+  overflow: hidden;
+}
+
+textarea.sidenotes-reply-field:focus {
+  border-color: var(--background-modifier-border);
+}
+
+/* ──────────────── Inline Edit ──────────────── */
+
+.sidenotes-inline-edit {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ──────────────── Highlight in Editor ──────────────── */
+
+.sidenotes-highlight {
+  background-color: var(--text-highlight-bg);
+  border-bottom: 2px solid var(--interactive-accent);
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+/* ──────────────── Side Panel ──────────────── */
+
+.sidenotes-panel-container {
+  padding: var(--size-4-3);
+}
+
+.sidenotes-panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--size-4-3);
+}
+
+.sidenotes-panel-header h4 {
+  margin: 0;
+  font-size: var(--font-ui-medium);
+}
+
+.sidenotes-panel-count {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.sidenotes-panel-empty {
+  color: var(--text-faint);
+  font-style: italic;
+  padding: var(--size-4-4);
+  text-align: center;
+}
+
+.sidenotes-panel-item {
+  padding: var(--size-4-2) 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.sidenotes-panel-item.is-resolved {
+  opacity: 0.6;
+}
+
+.sidenotes-panel-highlight {
+  cursor: pointer;
+  margin-bottom: var(--size-2-2);
+}
+
+.sidenotes-panel-highlight mark {
+  background-color: var(--text-highlight-bg);
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+.sidenotes-panel-thread {
+  margin-bottom: var(--size-2-2);
+}
+
+.sidenotes-panel-entry {
+  font-size: var(--font-ui-smaller);
+  padding: var(--size-2-1) 0;
+  color: var(--text-normal);
+}
+
+.sidenotes-panel-entry.is-reply {
+  padding-left: var(--size-4-2);
+  border-left: 2px solid var(--text-faint);
+  color: var(--text-muted);
+}
+
+.sidenotes-panel-time {
+  font-size: var(--font-smallest);
+  color: var(--text-faint);
+}
+
+.sidenotes-panel-actions {
+  display: flex;
+  gap: var(--size-2-1);
+  flex-wrap: wrap;
+}
+
+/* ──────────────── Modal ──────────────── */
+
+.sidenotes-modal {
+  padding: var(--size-4-4);
+}
+
+.sidenotes-modal h3 {
+  margin-top: 0;
+  margin-bottom: var(--size-4-3);
+}
+
+.sidenotes-modal-input {
+  width: 100%;
+  padding: var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  margin-bottom: var(--size-4-3);
+}
+
+.sidenotes-modal-input:focus {
+  border-color: var(--interactive-accent);
+  outline: none;
+}
+
+.sidenotes-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ──────────────── Compact Tab Mode ──────────────── */
+
+.sidenotes-margin-container.is-tab-mode {
+  width: 14px;
+}
+
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab {
+  right: 0;
+  left: auto;
+  width: 10px;
+  height: 28px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  background: var(--background-secondary-alt, var(--background-secondary));
+  box-shadow: none;
+  transition: border-color 150ms ease;
+}
+
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab .sidenotes-thread,
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab .sidenotes-reply-row {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.sidenotes-tab-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 100%;
+  min-height: 28px;
+  font-size: 9px;
+  color: var(--text-faint);
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+
+/* Tab hover: highlight border only, no width change */
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab:hover {
+  border-color: var(--interactive-accent-hover);
+}
+
+/* Tab expanded: card extends left from the tab edge, instant snap to content height */
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab.is-tab-expanded {
+  width: 200px;
+  height: auto;
+  padding: var(--size-4-2) var(--size-4-3);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: visible;
+  cursor: default;
+  z-index: 20;
+}
+
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab.is-tab-expanded .sidenotes-thread,
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab.is-tab-expanded .sidenotes-reply-row {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab.is-tab-expanded .sidenotes-tab-badge {
+  display: none;
+}
+
+/* Hide badge in non-tab mode */
+.sidenotes-card:not(.is-tab) .sidenotes-tab-badge {
+  display: none;
+}
+
+/* Resolved tabs get a muted border */
+.sidenotes-margin-container.is-tab-mode .sidenotes-card.is-tab.is-resolved {
+  border-left-color: var(--text-faint);
+  opacity: 0.5;
+}

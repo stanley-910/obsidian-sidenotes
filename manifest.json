@@ -1,0 +1,9 @@
+{
+	"id": "sidenotes",
+	"name": "Sidenotes",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Margin annotations on highlighted text. Annotate, reply, and review — all inline, stored in the note itself.",
+	"author": "Stanley Wang",
+	"isDesktopOnly": false
+}

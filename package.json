@@ -1,0 +1,39 @@
+{
+	"name": "obsidian-sidenotes",
+	"version": "0.1.0",
+	"description": "Margin annotations on highlighted text for Obsidian: annotate, reply, and resolve, with every annotation stored inline in the note itself.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"build:vault": "npm run build && node install-vault.mjs",
+		"install:vault": "node install-vault.mjs",
+		"version": "node version-bump.mjs && git add manifest.json versions.json",
+		"lint": "eslint ."
+	},
+	"keywords": [
+		"obsidian",
+		"obsidian-plugin",
+		"annotations",
+		"sidenotes",
+		"margin-notes",
+		"comments"
+	],
+	"author": "Stanley Wang",
+	"license": "MIT",
+	"devDependencies": {
+		"@codemirror/state": "6.5.0",
+		"@codemirror/view": "6.38.6",
+		"@eslint/js": "^9.39.4",
+		"@types/node": "^22.15.17",
+		"esbuild": "0.25.5",
+		"eslint": "^9.39.4",
+		"eslint-plugin-obsidianmd": "^0.4.0",
+		"globals": "^17.6.0",
+		"jiti": "^2.6.1",
+		"obsidian": "latest",
+		"typescript": "^5.8.3",
+		"typescript-eslint": "^8.59.1"
+	}
+}

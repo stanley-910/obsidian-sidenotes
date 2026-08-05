@@ -1,0 +1,33 @@
+name: Node.js build
+
+on:
+    push:
+        branches: ['**']
+    pull_request:
+        branches: ['**']
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        strategy:
+            matrix:
+                node-version: [20.x, 22.x, 24.x]
+                # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+
+        steps:
+            - uses: actions/checkout@v6
+            - name: Use Node.js ${{ matrix.node-version }}
+              uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: 'npm'
+            - run: npm ci
+            - run: npm run build --if-present
+
+            # Advisory for now: the plugin was written before eslint-plugin-obsidianmd
+            # was wired up and still has a backlog of findings (floating promises,
+            # inline style assignment, a few unsafe casts). Flip this to blocking
+            # once `npm run lint` is clean.
+            - run: npm run lint
+              continue-on-error: true
